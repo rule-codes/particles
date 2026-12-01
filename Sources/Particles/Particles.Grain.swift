@@ -1,0 +1,39 @@
+public import Picture
+
+extension Particles {
+    public struct Grain: Sendable, Hashable {
+        public var index: Int
+        public var draws: Particles.Draws
+        public var radius: Double
+        public var brightness: Double
+        public var tone: Double
+        public var phase: Double
+        public var hue: Int
+
+        public init(index: Int, draws: Particles.Draws, radius: Double, brightness: Double, tone: Double, phase: Double, hue: Int) {
+            self.index = index
+            self.draws = draws
+            self.radius = radius
+            self.brightness = brightness
+            self.tone = tone
+            self.phase = phase
+            self.hue = hue
+        }
+    }
+}
+
+extension Particles.Grain {
+    public init(_ particle: Ordinal, at index: Int, of population: Particles.Population, style: Style) {
+        let draws = population.draws(of: particle)
+        let look = draws.stream(1)
+        self.init(
+            index: index,
+            draws: draws,
+            radius: style.radius(sort: look[0], size: look[1]),
+            brightness: style.brightness.least + style.brightness.spread * look[2],
+            tone: style.tone * (look[3] - 0.5),
+            phase: 2 * Double.pi * look[4],
+            hue: Int(look[5] * 1000)
+        )
+    }
+}
