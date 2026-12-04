@@ -111,7 +111,7 @@ extension `Particles Tests`.`A grain draws its look from its style` {
 
     @Test
     func `A grain's size, light and tone lie in its style's ranges, drawn from its own draws`() {
-        for number in 0..<200 {
+        (0..<200).forEach { number in
             let particle = Ordinal(UInt(number))
             let grain = Particles.Grain(particle, at: number, of: Tests.population, style: Self.style)
             let look = Tests.population.draws(of: particle).stream(1)
