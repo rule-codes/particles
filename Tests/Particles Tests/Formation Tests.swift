@@ -18,7 +18,7 @@ extension `Particles Tests`.`A formation walks grains from form to form` {
         let height: Double
 
         func cast(_ grains: [Int], in setting: Double) -> Formation.Cast {
-            let last = Double(Swift.max(grains.count - 1, 1))
+            let last = Double(Swift.max(grains.indices.last ?? 0, 1))
             return Formation.Cast(order: { Double($0) / last }) { _ in
                 Formation.Pose { grain in
                     Particles.Dot(x: Double(grain) * setting, y: height, radius: 1, color: .white, strength: 1)
@@ -43,7 +43,7 @@ extension `Particles Tests`.`A formation walks grains from form to form` {
     func dots(at thousandths: Int) -> [Particles.Dot] {
         let clock = Self.walk.clock(Tests.seconds(thousandths))
         let poses = Self.walk.poses(clock)
-        return Self.walk.grains.indices.compactMap { Self.walk.dot($0, poses, clock) }
+        return Self.walk.grains.indices.compactMap { Self.walk.dot(Ordinal(UInt($0)), poses, clock) }
     }
 
     @Test
@@ -113,9 +113,9 @@ extension `Particles Tests`.`A grain draws its look from its style` {
     func `A grain's size, light and tone lie in its style's ranges, drawn from its own draws`() {
         (0..<200).forEach { number in
             let particle = Ordinal(UInt(number))
-            let grain = Particles.Grain(particle, at: number, of: Tests.population, style: Self.style)
+            let grain = Particles.Grain(particle, at: particle, of: Tests.population, style: Self.style)
             let look = Tests.population.draws(of: particle).stream(1)
-            #expect(grain.index == number)
+            #expect(grain.index == particle)
             #expect(grain.draws == Tests.population.draws(of: particle))
             #expect(grain.radius == Self.style.radius(sort: look[0], size: look[1]))
             #expect(grain.radius >= 0.5 && grain.radius < 3.1)

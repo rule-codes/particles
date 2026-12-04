@@ -2,11 +2,7 @@ import Numeric
 public import Picture
 
 extension Particles {
-    public struct Drift: Sendable, Hashable, Particles.Form {
-        public typealias Grain = Particles.Draws
-        public typealias Setting = Void
-        public typealias Failure = Never
-
+    public struct Drift: Sendable, Hashable {
         public var population: Particles.Population
         public var box: Picture.Plane.Rectangle
         public var across: Spread
@@ -38,12 +34,18 @@ extension Particles {
             self.color = color
             self.strength = strength
         }
+    }
+}
 
-        public func cast(_ grains: [Particles.Draws], in setting: Void) -> Particles.Formation<Particles.Draws, Void, Never>.Cast {
-            Particles.Formation<Particles.Draws, Void, Never>.Cast(order: { _ in 0 }) { clock in
-                Particles.Formation<Particles.Draws, Void, Never>.Pose { draws in
-                    Particles.Dot(mote: mote(of: draws, after: clock.seconds))
-                }
+extension Particles.Drift: Particles.Form {
+    public typealias Grain = Particles.Draws
+    public typealias Setting = Void
+    public typealias Failure = Never
+
+    public func cast(_ grains: [Particles.Draws], in setting: Void) -> Particles.Formation<Particles.Draws, Void, Never>.Cast {
+        Particles.Formation<Particles.Draws, Void, Never>.Cast(order: { _ in 0 }) { clock in
+            Particles.Formation<Particles.Draws, Void, Never>.Pose { draws in
+                Particles.Dot(mote: mote(of: draws, after: clock.seconds))
             }
         }
     }

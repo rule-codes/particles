@@ -7,7 +7,7 @@ extension Particles.Formation {
         public var solid: Bool
 
         public init(
-            _ form: any Particles.Form<Grain, Setting, Failure>,
+            _ form: some Particles.Form<Grain, Setting, Failure>,
             by passage: (@Sendable (Setting) -> Particles.Passage)? = nil,
             sharp: Bool = false,
             solid: Bool = false,

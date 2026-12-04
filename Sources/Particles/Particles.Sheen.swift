@@ -26,7 +26,12 @@ extension Particles {
             self.sharpness = sharpness
             self.strength = strength
             self.color = color
-            self.halfway = (try? (direction.vector + Vector<3, Double>.Unit.z.vector).unit) ?? .z
+            do throws(Vector<3, Double>.Error) {
+                self.halfway = try (direction.vector + Vector<3, Double>.Unit.z.vector).unit
+            } catch {
+                // WHY: the sum is zero only for a light straight along −z; the half-way direction is then z, as before.
+                self.halfway = .z
+            }
         }
     }
 }
