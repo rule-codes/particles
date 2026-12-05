@@ -28,7 +28,7 @@ extension `Particles Tests` {
 
     static func at(_ x: Double, _ y: Double) -> Picture.Plane.Point<2> { .init([x, y]) }
 
-    static func camera() throws -> Picture.Scene.Camera {
+    static func camera() throws(Projection<Double>.Error) -> Picture.Scene.Camera {
         try Picture.Scene.Camera(
             projection: .perspective(fieldOfView: Angle.Radian.Value(0.6), aspect: 16 / 9, near: 0.5, far: 100, depth: .unit),
             at: Point(x: 0.3, y: -0.2, z: 9),

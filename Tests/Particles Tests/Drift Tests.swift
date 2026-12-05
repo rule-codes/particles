@@ -54,7 +54,7 @@ extension `Particles Tests`.`A drift carries motes through a box and wraps them 
         )
         let clock = walk.clock(Tests.seconds(2500))
         let poses = walk.poses(clock)
-        let dots = walk.grains.indices.compactMap { walk.dot($0, poses, clock)?.mote }
+        let dots = walk.grains.indices.compactMap { walk.dot(Ordinal(UInt($0)), poses, clock)?.mote }
         #expect(dots == drift.motes(at: Tests.seconds(2500)))
     }
 }

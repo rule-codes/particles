@@ -29,11 +29,11 @@ extension Particles.Formation.Walk {
         casts.map { $0.pose(clock) }
     }
 
-    func share(_ step: Int, _ grain: Int, _ clock: Particles.Clock) -> Double {
+    func share(_ step: Int, _ grain: Ordinal, _ clock: Particles.Clock) -> Double {
         passages[step].map { $0.share(of: orders[step][grain], after: clock.seconds) } ?? 1
     }
 
-    public func dot(_ grain: Int, _ poses: [Particles.Formation<Grain, Setting, Failure>.Pose], _ clock: Particles.Clock) -> Particles.Dot? {
+    public func dot(_ grain: Ordinal, _ poses: [Particles.Formation<Grain, Setting, Failure>.Pose], _ clock: Particles.Clock) -> Particles.Dot? {
         guard !poses.isEmpty else { return nil }
         let seen = grains[grain]
         var last = poses.endIndex - 1
@@ -62,7 +62,7 @@ extension Particles.Formation.Walk {
         let clocks = instants.map { clock($0, opened: instants.first) }
         let poses = clocks.map { self.poses($0) }
         var light = Particles.Light(frame: frame)
-        for grain in grains.indices {
+        for grain in grains.indices.map({ Ordinal(UInt($0)) }) {
             let dots = zip(clocks, poses).compactMap { dot(grain, $1, $0) }
             light.add(dots, persistence: persistence, faintest: faintest)
         }
@@ -77,5 +77,17 @@ extension Particles.Formation.Walk {
 
     public func over(_ clock: Particles.Clock, _ content: Picture) -> Picture {
         casts.reduce(content) { $1.over(clock, $0) }
+    }
+}
+
+extension Particles.Formation.Walk {
+    @available(*, deprecated, message: "rewrite: dot(Ordinal(UInt(clamping: $0)), $1, $2)")
+    @_disfavoredOverload
+    public func dot(
+        _ grain: some BinaryInteger,
+        _ poses: [Particles.Formation<Grain, Setting, Failure>.Pose],
+        _ clock: Particles.Clock
+    ) -> Particles.Dot? {
+        dot(Ordinal(UInt(clamping: grain)), poses, clock)
     }
 }
