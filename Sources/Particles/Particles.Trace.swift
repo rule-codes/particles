@@ -48,13 +48,13 @@ extension Particles.Trace {
         }
         let lines = flat.subpaths.flatMap { subpath in
             var ends: [(Picture.Plane.Point<2>, Picture.Plane.Point<2>)] = []
-            var at = subpath.startPoint
+            var at = subpath.start
             for segment in subpath.segments {
-                guard let end = segment.endPoint else { continue }
+                guard let end = segment.end else { continue }
                 ends.append((at, end))
                 at = end
             }
-            if subpath.isClosed { ends.append((at, subpath.startPoint)) }
+            if subpath.isClosed { ends.append((at, subpath.start)) }
             return ends
         }
         let middle = Particles.middle(of: lines.flatMap { [$0.0, $0.1] })

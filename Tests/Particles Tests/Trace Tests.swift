@@ -57,8 +57,8 @@ extension `Particles Tests`.`A flow goes along a trace and round again` {
         let corners: [Picture.Plane.Point<2>] = [Tests.at(0, 0), Tests.at(4, 0), Tests.at(4, 2)]
         let sides = zip(corners, corners.dropFirst()).map { Picture.Plane.Path.Segment.line(.init(start: $0, end: $1)) }
         let two = Picture.Plane.Path(subpaths: [
-            .init(startPoint: corners[0], segments: sides, isClosed: false),
-            .init(startPoint: Tests.at(10, 10), segments: [.line(.init(start: Tests.at(10, 10), end: Tests.at(12, 10)))], isClosed: false),
+            .init(start: corners[0], segments: sides, isClosed: false),
+            .init(start: Tests.at(10, 10), segments: [.line(.init(start: Tests.at(10, 10), end: Tests.at(12, 10)))], isClosed: false),
         ])
         let path = try #require(Particles.Trace(two, tolerance: 0.01))
         #expect(path.unbroken(from: 1, to: 5))

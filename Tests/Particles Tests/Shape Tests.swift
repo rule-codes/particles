@@ -58,7 +58,7 @@ extension `Particles Tests`.`Homes lie on their shapes` {
     func `A trace's homes lie on its line`() throws {
         let corners: [Picture.Plane.Point<2>] = [Tests.at(0, 0), Tests.at(4, 0), Tests.at(4, 2)]
         let sides = zip(corners, corners.dropFirst()).map { Picture.Plane.Path.Segment.line(.init(start: $0, end: $1)) }
-        let path = Picture.Plane.Path(subpaths: [.init(startPoint: corners[0], segments: sides, isClosed: false)])
+        let path = Picture.Plane.Path(subpaths: [.init(start: corners[0], segments: sides, isClosed: false)])
         let trace = try #require(Particles.Trace(path, tolerance: 0.01))
         #expect(abs(trace.length - 6) < 1e-12)
         let homes = Self.homes(trace)

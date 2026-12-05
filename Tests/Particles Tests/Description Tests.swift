@@ -219,6 +219,6 @@ extension `Particles Tests`.`Light and cards are descriptions, drawn by the rend
     static var area: Picture.Plane.Path {
         let corners: [Picture.Plane.Point<2>] = [at(0, 0), at(120, 0), at(120, 80), at(0, 80)]
         let sides = zip(corners, corners.dropFirst() + corners.prefix(1)).map { Picture.Plane.Path.Segment.line(.init(start: $0, end: $1)) }
-        return Picture.Plane.Path(subpaths: [.init(startPoint: corners[0], segments: sides, isClosed: true)])
+        return Picture.Plane.Path(subpaths: [.init(start: corners[0], segments: sides, isClosed: true)])
     }
 }
