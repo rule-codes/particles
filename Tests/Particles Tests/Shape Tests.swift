@@ -17,7 +17,7 @@ extension `Particles Tests`.`Homes lie on their shapes` {
 
     @Test
     func `A spiral's homes lie between its radii, within its thickness, near an arm unless they stray`() {
-        let spiral = Particles.Spiral(arms: 3, inner: 0.5, reach: 4, concentration: 1.5, winding: Radian(3), width: 0.2, stray: 0, thickness: 0.4)
+        let spiral = Particles.Spiral(arms: 3, inner: 0.5, reach: 4, concentration: 1.5, winding: Angle.Radian.Value(3), width: 0.2, stray: 0, thickness: 0.4)
         for home in Self.homes(spiral) {
             let distance = (home.place.x * home.place.x + home.place.y * home.place.y).squareRoot()
             #expect(distance >= 0.5 - 1e-9 && distance <= 4 + 1e-9)

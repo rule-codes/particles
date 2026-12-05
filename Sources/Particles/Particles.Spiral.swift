@@ -23,7 +23,7 @@ extension Particles {
         public var concentration: Double
 
         /// How far an arm turns between the inner radius and the reach.
-        public var winding: Radian<Double>
+        public var winding: Angle.Radian.Value<Double>
 
         /// How far across its arm a particle may lie, as a distance at any radius, so an arm keeps its width.
         public var width: Double
@@ -40,7 +40,7 @@ extension Particles {
             inner: Double,
             reach: Double,
             concentration: Double = 1,
-            winding: Radian<Double>,
+            winding: Angle.Radian.Value<Double>,
             width: Double,
             stray: Double = 0,
             thickness: Double = 0
@@ -109,14 +109,14 @@ extension Particles.Spiral {
     /// wound by `wound` more than `winding`, plus its angle aside, plus `turned`. A wound adds nothing at the
     /// inner radius and all of itself at the reach, as the winding does; a turn that differs with the
     /// distance, such as an `Orbit`'s with a shear, is `orbit.angle(at: polar.distance, after:)` as `turned`.
-    public func angle(of polar: Polar, turned: Radian<Double> = .zero, wound: Radian<Double> = .zero) -> Double {
+    public func angle(of polar: Polar, turned: Angle.Radian.Value<Double> = .zero, wound: Angle.Radian.Value<Double> = .zero) -> Double {
         direction(of: polar.arm) + (winding.underlying + wound.underlying) * share(at: polar.distance) + polar.aside + turned.underlying
     }
 
     /// The place of a place in polar form, turned and wound: at its distance from the z axis, at its angle
     /// (`angle(of:turned:wound:)`), and at its height. Unturned and unwound it is the home the polar form was
     /// drawn for.
-    public func place(of polar: Polar, turned: Radian<Double> = .zero, wound: Radian<Double> = .zero) -> Point<3, Double> {
+    public func place(of polar: Polar, turned: Angle.Radian.Value<Double> = .zero, wound: Angle.Radian.Value<Double> = .zero) -> Point<3, Double> {
         let angle = angle(of: polar, turned: turned, wound: wound)
         return Point(x: polar.distance * Double.cos(angle), y: polar.distance * Double.sin(angle), z: polar.height)
     }

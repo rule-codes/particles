@@ -31,7 +31,7 @@ extension `Particles Tests`.`A view sees a place as its camera does` {
     @Test
     func `Scale is how many picture units a unit across the line of sight spans, falling with distance`() throws {
         let camera = try Picture.Scene.Camera(
-            projection: .perspective(fieldOfView: Radian(0.6), aspect: 16 / 9, near: 0.5, far: 100, depth: .unit),
+            projection: .perspective(fieldOfView: Angle.Radian.Value(0.6), aspect: 16 / 9, near: 0.5, far: 100, depth: .unit),
             at: Point(x: 0, y: 0, z: 0)
         )
         let view = Particles.View(camera: camera, viewport: Self.viewport)

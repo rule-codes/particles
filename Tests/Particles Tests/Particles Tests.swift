@@ -23,17 +23,17 @@ extension `Particles Tests` {
     }
 
     static func rectangle(_ x: Double, _ y: Double, _ width: Double, _ height: Double) -> Picture.Plane.Rectangle {
-        Picture.Plane.Rectangle(llx: .init(x), lly: .init(y), urx: .init(x + width), ury: .init(y + height))
+        Picture.Plane.Rectangle(llx: .quantized(x), lly: .quantized(y), urx: .quantized(x + width), ury: .quantized(y + height))
     }
 
     static func at(_ x: Double, _ y: Double) -> Picture.Plane.Point<2> { .init([x, y]) }
 
     static func camera() throws -> Picture.Scene.Camera {
         try Picture.Scene.Camera(
-            projection: .perspective(fieldOfView: Radian(0.6), aspect: 16 / 9, near: 0.5, far: 100, depth: .unit),
+            projection: .perspective(fieldOfView: Angle.Radian.Value(0.6), aspect: 16 / 9, near: 0.5, far: 100, depth: .unit),
             at: Point(x: 0.3, y: -0.2, z: 9),
-            yaw: Radian(0.05),
-            pitch: Radian(-0.03)
+            yaw: Angle.Radian.Value(0.05),
+            pitch: Angle.Radian.Value(-0.03)
         )
     }
 }

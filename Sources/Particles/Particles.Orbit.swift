@@ -7,7 +7,7 @@ extension Particles {
     /// turns as one body and with more the inside overtakes the outside and winds what lies across it.
     public struct Orbit: Sendable, Hashable {
         /// The angle a place at `radius` turns through in a second.
-        public var rate: Radian<Double>
+        public var rate: Angle.Radian.Value<Double>
 
         /// The distance from the axis at which the rate holds.
         public var radius: Double
@@ -16,7 +16,7 @@ extension Particles {
         public var shear: Double
 
         /// A turn about the z axis at a rate at a distance from it.
-        public init(rate: Radian<Double>, radius: Double, shear: Double = 0) {
+        public init(rate: Angle.Radian.Value<Double>, radius: Double, shear: Double = 0) {
             self.rate = rate
             self.radius = radius
             self.shear = shear

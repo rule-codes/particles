@@ -42,7 +42,7 @@ extension Particles.Trace {
     public init?(_ path: Picture.Plane.Path, tolerance: Double) {
         let flat: Picture.Plane.Path
         do throws(Picture.Plane.Path.Error) {
-            flat = try path.flattened(tolerance: .init(tolerance))
+            flat = try path.flattened(tolerance: .quantized(tolerance))
         } catch {
             return nil
         }

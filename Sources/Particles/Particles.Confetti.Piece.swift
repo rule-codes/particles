@@ -29,13 +29,13 @@ extension Particles.Confetti.Piece {
         let drag = 2.2 + 1.5 * draws[0]
         let falling = 170 + 150 * draws[1]
         let flutter = Particles.Flutter(
-            spin: Radian(2 * Double.pi * draws[2]),
-            spinning: Radian((draws[3] < 0.5 ? -1 : 1) * (0.8 + 3.5 * draws[4])),
-            tumble: Radian(2 * Double.pi * draws[5]),
-            tumbling: Radian((draws[6] < 0.5 ? -1 : 1) * (4 + 10 * draws[7])),
+            spin: Angle.Radian.Value(2 * Double.pi * draws[2]),
+            spinning: Angle.Radian.Value((draws[3] < 0.5 ? -1 : 1) * (0.8 + 3.5 * draws[4])),
+            tumble: Angle.Radian.Value(2 * Double.pi * draws[5]),
+            tumbling: Angle.Radian.Value((draws[6] < 0.5 ? -1 : 1) * (4 + 10 * draws[7])),
             sway: 8 + 26 * draws[8],
-            swaying: Radian(2 + 3 * draws[9]),
-            phase: Radian(2 * Double.pi * draws[10])
+            swaying: Angle.Radian.Value(2 + 3 * draws[9]),
+            phase: Angle.Radian.Value(2 * Double.pi * draws[10])
         )
         let flight: Particles.Flight
         do throws(Ballistics.Trajectory<Double>.Error) {

@@ -10,10 +10,10 @@ extension `Particles Tests` {
 extension `Particles Tests`.`A particle's place follows from the seed, the particle and the instant alone` {
     typealias Tests = `Particles Tests`
 
-    static let spiral = Particles.Spiral(arms: 2, inner: 0.2, reach: 3, winding: Radian(4), width: 0.3, stray: 0.1, thickness: 0.2)
-    static let orbit = Particles.Orbit(rate: Radian(0.7), radius: 1, shear: 0.5)
+    static let spiral = Particles.Spiral(arms: 2, inner: 0.2, reach: 3, winding: Angle.Radian.Value(4), width: 0.3, stray: 0.1, thickness: 0.2)
+    static let orbit = Particles.Orbit(rate: Angle.Radian.Value(0.7), radius: 1, shear: 0.5)
     static let disc = Particles.Disc(center: Point(x: 0, y: 0, z: 1), radius: 2)
-    static let passage = Particles.Passage(from: Tests.seconds(500), to: Tests.seconds(2500), each: Tests.seconds(800), turn: Radian(0.6))
+    static let passage = Particles.Passage(from: Tests.seconds(500), to: Tests.seconds(2500), each: Tests.seconds(800), turn: Angle.Radian.Value(0.6))
 
     static func place(of particle: Ordinal, at instant: Rational) -> Point<3, Double> {
         let draws = Tests.population.draws(of: particle)
@@ -73,7 +73,7 @@ extension `Particles Tests`.`A particle's place follows from the seed, the parti
 
     @Test
     func `A fluttering piece keeps two perpendicular unit axes`() throws {
-        let flutter = Particles.Flutter(spin: Radian(0.3), spinning: Radian(2), tumble: Radian(1), tumbling: Radian(7), sway: 0.2, swaying: Radian(3))
+        let flutter = Particles.Flutter(spin: Angle.Radian.Value(0.3), spinning: Angle.Radian.Value(2), tumble: Angle.Radian.Value(1), tumbling: Angle.Radian.Value(7), sway: 0.2, swaying: Angle.Radian.Value(3))
         let flight = try Particles.Flight(
             from: Point(x: 0, y: 0, z: 0),
             velocity: Vector(x: 1, y: 4, z: 0),

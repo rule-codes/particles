@@ -166,10 +166,10 @@ extension Particles.Card {
         let soft = 2 * softness(scale: scale)
         let reach = (x: Swift.abs(across.x) + Swift.abs(along.x) + soft, y: Swift.abs(across.y) + Swift.abs(along.y) + soft)
         return Picture.Plane.Rectangle(
-            llx: .init(center[0] - reach.x),
-            lly: .init(center[1] - reach.y),
-            urx: .init(center[0] + reach.x),
-            ury: .init(center[1] + reach.y)
+            llx: .quantized(center[0] - reach.x),
+            lly: .quantized(center[1] - reach.y),
+            urx: .quantized(center[0] + reach.x),
+            ury: .quantized(center[1] + reach.y)
         )
     }
 

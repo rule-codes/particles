@@ -15,7 +15,7 @@ extension `Particles Tests`.`A passage starts at one home and ends at the other`
     @Test
     func `Before its departure a particle is at the start, after its arrival at the end`() {
         for turn in [0.0, 1.3] {
-            let passage = Particles.Passage(from: Tests.seconds(1000), to: Tests.seconds(3000), each: Tests.seconds(500), turn: Radian(turn))
+            let passage = Particles.Passage(from: Tests.seconds(1000), to: Tests.seconds(3000), each: Tests.seconds(500), turn: Angle.Radian.Value(turn))
             for order in [0.0, 0.3, 1.0] {
                 #expect(passage.place(from: Self.from, to: Self.to, order: order, at: Tests.seconds(999)) == Self.from)
                 #expect(passage.place(from: Self.from, to: Self.to, order: order, at: Tests.seconds(3000)) == Self.to)
@@ -51,7 +51,7 @@ extension `Particles Tests`.`A passage starts at one home and ends at the other`
 
     @Test
     func `A turn bends the way without changing its ends`() {
-        let passage = Particles.Passage(from: Tests.seconds(0), to: Tests.seconds(1000), each: Tests.seconds(1000), easing: .linear, turn: Radian(1))
+        let passage = Particles.Passage(from: Tests.seconds(0), to: Tests.seconds(1000), each: Tests.seconds(1000), easing: .linear, turn: Angle.Radian.Value(1))
         let middle = passage.place(from: Self.from, to: Self.to, share: 0.5)
         let straight = Point<3, Double>(x: -0.5, y: 0, z: -0.25)
         #expect(Tests.distance(middle, straight) > 0.5)

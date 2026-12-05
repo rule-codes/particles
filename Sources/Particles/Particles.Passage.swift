@@ -22,7 +22,7 @@ extension Particles {
         public let easing: Easing<Double>
 
         /// How far the way bends at its middle.
-        public let turn: Radian<Double>
+        public let turn: Angle.Radian.Value<Double>
 
         /// The axis the way bends about.
         public let axis: Vector<3, Double>
@@ -36,7 +36,7 @@ extension Particles {
             to end: Rational,
             each: Rational,
             easing: Easing<Double> = .smooth,
-            turn: Radian<Double> = .zero,
+            turn: Angle.Radian.Value<Double> = .zero,
             axis: Vector<3, Double> = Vector(x: 0, y: 0, z: 1)
         ) {
             self.start = start

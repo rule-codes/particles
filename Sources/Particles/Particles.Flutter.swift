@@ -5,35 +5,35 @@ extension Particles {
     /// and sways from side to side along x the more as drag has brought it to its terminal speed.
     public struct Flutter: Sendable, Hashable {
         /// The spin at launch.
-        public var spin: Radian<Double>
+        public var spin: Angle.Radian.Value<Double>
 
         /// The spin per second.
-        public var spinning: Radian<Double>
+        public var spinning: Angle.Radian.Value<Double>
 
         /// The tumble at launch.
-        public var tumble: Radian<Double>
+        public var tumble: Angle.Radian.Value<Double>
 
         /// The tumble per second.
-        public var tumbling: Radian<Double>
+        public var tumbling: Angle.Radian.Value<Double>
 
         /// How far it sways to either side once settled.
         public var sway: Double
 
         /// The sway's angular frequency per second.
-        public var swaying: Radian<Double>
+        public var swaying: Angle.Radian.Value<Double>
 
         /// Where the sway starts in its cycle.
-        public var phase: Radian<Double>
+        public var phase: Angle.Radian.Value<Double>
 
         /// A flutter of a spin, a tumble and a sway.
         public init(
-            spin: Radian<Double> = .zero,
-            spinning: Radian<Double> = .zero,
-            tumble: Radian<Double> = .zero,
-            tumbling: Radian<Double> = .zero,
+            spin: Angle.Radian.Value<Double> = .zero,
+            spinning: Angle.Radian.Value<Double> = .zero,
+            tumble: Angle.Radian.Value<Double> = .zero,
+            tumbling: Angle.Radian.Value<Double> = .zero,
             sway: Double = 0,
-            swaying: Radian<Double> = .zero,
-            phase: Radian<Double> = .zero
+            swaying: Angle.Radian.Value<Double> = .zero,
+            phase: Angle.Radian.Value<Double> = .zero
         ) {
             self.spin = spin
             self.spinning = spinning

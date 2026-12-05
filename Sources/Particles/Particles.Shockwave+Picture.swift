@@ -15,13 +15,13 @@ extension Picture {
                 let hard: Picture.Element =
                     ring.radius > 0
                     ? .stroke(
-                        Picture.Plane.Path(Picture.Plane.Circle(center: shockwave.place, radius: .init(ring.radius))),
+                        Picture.Plane.Path(Picture.Plane.Circle(center: shockwave.place, radius: .quantized(ring.radius))),
                         .solid(ring.color),
                         width: ring.pen,
                         join: .round,
                         cap: .round
                     )
-                    : .fill(Picture.Plane.Path(Picture.Plane.Circle(center: shockwave.place, radius: .init(ring.pen / 2))), .solid(ring.color))
+                    : .fill(Picture.Plane.Path(Picture.Plane.Circle(center: shockwave.place, radius: .quantized(ring.pen / 2))), .solid(ring.color))
                 guard ring.softness > 0 else { return hard }
                 return .layer(Picture.Layer([hard], effects: [.blur(Picture.Effect.Blur(deviation: ring.softness))]))
             }

@@ -12,7 +12,7 @@ extension `Particles Tests`.`A mote mixes part of the way to another` {
 
     static let start = Particles.Mote(position: Tests.at(10.1, 20.3), radius: 0.7, color: Picture.Color(red: 1, green: 0.2, blue: 0.1), strength: 0.3, blur: 0.1)
     static let end = Particles.Mote(position: Tests.at(70.7, -5.9), radius: 2.3, color: Picture.Color(red: 0.1, green: 0.4, blue: 0.9, alpha: 0.5), strength: 1.7, blur: 1.3)
-    static let passage = Particles.Passage(from: .zero, to: Tests.seconds(1000), each: Tests.seconds(500), turn: Radian(0.8))
+    static let passage = Particles.Passage(from: .zero, to: Tests.seconds(1000), each: Tests.seconds(500), turn: Angle.Radian.Value(0.8))
 
     @Test
     func `At 0 it is the mote and at 1 the other, exactly, with or without a passage`() {
