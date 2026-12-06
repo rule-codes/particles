@@ -28,7 +28,7 @@ extension `Particles Tests`.`Light and cards are descriptions, drawn by the rend
 
     static var light: Particles.Light {
         var light = Particles.Light(frame: frame, scale: 1.5)
-        (0..<40).map(mote).forEach { light.add($0) }
+        for element in (0..<40).map(mote) { light.add(element) }
         light.add(
             trail: (0..<6).map { step in
                 var mote = mote(50)
@@ -39,7 +39,7 @@ extension `Particles Tests`.`Light and cards are descriptions, drawn by the rend
         )
         light.add(trail: [mote(51), mote(52), mote(53), mote(54)])
         var other = Particles.Light(frame: frame, scale: 1.5, footprint: 2)
-        (60..<70).map(mote).forEach { other.add($0) }
+        for element in (60..<70).map(mote) { other.add(element) }
         do throws(Particles.Light.Error) {
             try light.add(other)
         } catch {
@@ -205,7 +205,7 @@ extension `Particles Tests`.`Light and cards are descriptions, drawn by the rend
         light.add(trail: (1...100).map(Self.mote), persistence: 0.25)
         try light.add(Particles.Light(frame: light.frame, scale: light.scale, footprint: light.footprint))
         var cards = Particles.Cards(frame: Self.frame, scale: 2)
-        (0..<100).forEach { index in
+        for index in (0..<100) {
             cards.add(.init(center: Self.at(Double(index), 20), across: Vector([3, 1]), along: Vector([-1, 4]), cut: .ellipse, color: .white, glint: 0.5, blur: 1))
         }
         let picture: Picture = [light.element, .fill(Self.area, .image(cards.image))]

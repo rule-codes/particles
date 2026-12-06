@@ -58,7 +58,7 @@ extension `Particles Tests`.`A particle's draws follow from the seed, the partic
     @Test
     func `A pair is the two draws it holds, and the draws are swift-threefry's`() {
         let draws = Tests.population.draws(of: 17, stream: 3)
-        (0..<5 as Range<UInt>).forEach { pair in
+        for pair in (0..<5 as Range<UInt>) {
             let both = draws.pair(Ordinal(pair))
             #expect(both.first == draws[Ordinal(2 * pair)])
             #expect(both.second == draws[Ordinal(2 * pair + 1)])

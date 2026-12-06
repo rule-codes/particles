@@ -37,7 +37,7 @@ extension `Particles Tests`.`Cards are paper laid far to near` {
         let near = Particles.Card(center: Tests.at(50, 50), across: Vector(x: 10, y: 0), along: Vector(x: 0, y: 10), color: Self.red, distance: 4)
         for order in [[far, near], [near, far]] {
             var cards = Particles.Cards(frame: Self.frame)
-            order.forEach { cards.add($0) }
+            for element in order { cards.add(element) }
             let middle = cards.raster[x: 50, y: 50]
             #expect(middle.color.red == 1 && middle.color.blue == 0 && middle.alpha == 1)
             #expect(cards.raster[x: 35, y: 50].color.blue == 1)
@@ -110,9 +110,9 @@ extension `Particles Tests`.`Cards are paper laid far to near` {
                 cards.add(card)
                 let extent = card.extent(scale: scale)
                 let raster = cards.raster
-                (0..<Int(raster.height.rawValue)).forEach { row in
-                    (0..<Int(raster.width.rawValue)).forEach { column in
-                        guard raster[x: Ordinal(UInt(column)), y: Ordinal(UInt(row))].alpha > 0 else { return }
+                for row in (0..<Int(raster.height.rawValue)) {
+                    for column in (0..<Int(raster.width.rawValue)) {
+                        guard raster[x: Ordinal(UInt(column)), y: Ordinal(UInt(row))].alpha > 0 else { continue }
                         let (x, y) = (-40 + (Double(column) + 0.5) / scale, -40 + (Double(row) + 0.5) / scale)
                         #expect(x >= extent.llx.underlying && x <= extent.urx.underlying && y >= extent.lly.underlying && y <= extent.ury.underlying)
                     }

@@ -174,11 +174,11 @@ extension `Particles Tests`.`Light adds every mote's whole light` {
             return Particles.Mote(position: Tests.at(120 * draws[0], 80 * draws[1]), radius: 2 * draws[2], color: Self.color)
         }
         var whole = Particles.Light(frame: Self.frame)
-        motes.forEach { whole.add($0) }
+        for element in motes { whole.add(element) }
         var parts = Particles.Light(frame: Self.frame)
         for chunk in stride(from: 0, to: motes.count, by: 300) {
             var part = Particles.Light(frame: Self.frame)
-            motes[chunk..<min(chunk + 300, motes.count)].forEach { part.add($0) }
+            for element in motes[chunk..<min(chunk + 300, motes.count)] { part.add(element) }
             try parts.add(part)
         }
         #expect(Self.close(parts.sum, whole.sum))
