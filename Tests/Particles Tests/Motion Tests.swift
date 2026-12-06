@@ -73,7 +73,14 @@ extension `Particles Tests`.`A particle's place follows from the seed, the parti
 
     @Test
     func `A fluttering piece keeps two perpendicular unit axes`() throws {
-        let flutter = Particles.Flutter(spin: Angle.Radian.Value(0.3), spinning: Angle.Radian.Value(2), tumble: Angle.Radian.Value(1), tumbling: Angle.Radian.Value(7), sway: 0.2, swaying: Angle.Radian.Value(3))
+        let flutter = Particles.Flutter(
+            spin: Angle.Radian.Value(0.3),
+            spinning: Angle.Radian.Value(2),
+            tumble: Angle.Radian.Value(1),
+            tumbling: Angle.Radian.Value(7),
+            sway: 0.2,
+            swaying: Angle.Radian.Value(3)
+        )
         let flight = try Particles.Flight(
             from: Point(x: 0, y: 0, z: 0),
             velocity: Vector(x: 1, y: 4, z: 0),
