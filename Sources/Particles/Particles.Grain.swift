@@ -45,37 +45,3 @@ extension Particles.Grain {
         )
     }
 }
-
-extension Particles.Grain {
-    @available(
-        *,
-        deprecated,
-        message: "rewrite: init(index: Ordinal(UInt(clamping: $0)), draws: $1, radius: $2, brightness: $3, tone: $4, phase: $5, hue: $6)"
-    )
-    @_disfavoredOverload
-    public init(
-        index: some BinaryInteger,
-        draws: Particles.Draws,
-        radius: Double,
-        brightness: Double,
-        tone: Double,
-        phase: Double,
-        hue: some BinaryInteger
-    ) {
-        self.init(
-            index: Ordinal(UInt(clamping: index)),
-            draws: draws,
-            radius: radius,
-            brightness: brightness,
-            tone: tone,
-            phase: phase,
-            hue: hue
-        )
-    }
-
-    @available(*, deprecated, message: "rewrite: init($0, at: Ordinal(UInt(clamping: $1)), of: $2, style: $3)")
-    @_disfavoredOverload
-    public init(_ particle: Ordinal, at index: some BinaryInteger, of population: Particles.Population, style: Style) {
-        self.init(particle, at: Ordinal(UInt(clamping: index)), of: population, style: style)
-    }
-}

@@ -79,15 +79,3 @@ extension Particles.Formation.Walk {
         casts.reduce(content) { $1.over(clock, $0) }
     }
 }
-
-extension Particles.Formation.Walk {
-    @available(*, deprecated, message: "rewrite: dot(Ordinal(UInt(clamping: $0)), $1, $2)")
-    @_disfavoredOverload
-    public func dot(
-        _ grain: some BinaryInteger,
-        _ poses: [Particles.Formation<Grain, Setting, Failure>.Pose],
-        _ clock: Particles.Clock
-    ) -> Particles.Dot? {
-        dot(Ordinal(UInt(clamping: grain)), poses, clock)
-    }
-}
