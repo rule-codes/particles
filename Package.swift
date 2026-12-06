@@ -20,7 +20,7 @@ let package = Package(
         .package(
             url: "https://github.com/rule-codes/picture",
             branch: "main",
-            traits: ["CPU", "Coder", "Drawing", "Metal", "PNG", "Store"]
+            traits: ["CPU", "Coder", "Drawing", "Metal", "PNG", "FileCache"]
         ),
         .package(url: "https://github.com/rule-codes/standard-library-extensions", branch: "main"),
         .package(url: "https://github.com/rule-codes/threefry", branch: "main"),

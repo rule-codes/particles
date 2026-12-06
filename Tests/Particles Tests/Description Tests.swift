@@ -210,7 +210,7 @@ extension `Particles Tests`.`Light and cards are descriptions, drawn by the rend
         }
         let picture: Picture = [light.element, .fill(Self.area, .image(cards.image))]
         let bytes = try picture.bytes()
-        let read = try Picture(bytes: bytes, drawings: [Particles.Light.self, Particles.Cards.self])
+        let read = try Picture(bytes: bytes, drawings: Particles.Light.self, Particles.Cards.self)
         #expect(read == picture)
         #expect(try read.bytes() == bytes)
     }
